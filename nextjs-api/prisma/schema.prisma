@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RadCheck {
+  id        Int     @id @default(autoincrement())
+  username  String  @map("username") @db.VarChar(64)
+  attribute String  @map("attribute") @db.VarChar(64)
+  op        String  @map("op") @db.VarChar(2)
+  value     String  @map("value") @db.VarChar(253)
+
+  @@map("radcheck")
+}
+
+model RadUserGroup {
+  id        Int     @id @default(autoincrement())
+  username  String  @map("username") @db.VarChar(64)
+  groupname String  @map("groupname") @db.VarChar(64)
+  priority  Int     @default(1)
+
+  @@map("radusergroup")
+}
+
+model UserInfo {
+  id         Int      @id @default(autoincrement())
+  username   String   @unique @map("username") @db.VarChar(64)
+  fullName   String?  @map("full_name") @db.VarChar(100)
+  email      String?  @db.VarChar(100)
+  phone      String?  @db.VarChar(20)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("userinfo")
+}

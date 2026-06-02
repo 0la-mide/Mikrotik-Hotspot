@@ -1,0 +1,32 @@
+{
+    "name": "hotspot-api",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cors": "^2.8.6",
+        "dotenv": "^16.6.1",
+        "express-rate-limit": "^8.5.2",
+        "joi": "^18.2.1",
+        "next": "^14.2.35",
+        "pg": "^8.21.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@prisma/client": "^5.22.0",
+        "prisma": "^5.22.0"
+    },
+    "main": "middleware x .js",
+    "directories": {
+        "lib": "lib"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": ""
+}
